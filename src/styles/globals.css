@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Bloom Therapy — Design tokens (Lpalo style reference)
+   "A children's storybook spread on warm peach paper." Flat, saturated,
+   hand-drawn. 47px pill radii · 2px black borders · zero shadows/gradients.
+   ───────────────────────────────────────────────────────────────────────── */
+:root {
+  /* §1 Primitive colours */
+  --color-peach-paper:    #f6e0db;
+  --color-charcoal-ink:   #000000;
+  --color-snow:           #ffffff;
+  --color-ember-orange:   #ef724f;
+  --color-magenta-pop:    #981082;
+  --color-sunbeam-yellow: #e7db4c;
+  --color-mint-wash:      #ace2df;
+  --color-powder-blue:    #84bfff;
+  --color-lilac-tint:     #e69dff;
+  --color-lime-zest:      #6ed311;
+  --color-cobalt-spark:   #5196ff;
+
+  /* §2 Semantic surfaces */
+  --surface-canvas:  var(--color-peach-paper);
+  --surface-card:     var(--color-snow);
+  --surface-ink:       var(--color-charcoal-ink);
+
+  /* §3 Semantic text */
+  --text-primary:   var(--color-charcoal-ink);
+  --text-on-dark:   var(--color-peach-paper);
+  --text-muted:     rgba(0, 0, 0, 0.62);
+
+  /* §4 Border / focus */
+  --border-ink:   var(--color-charcoal-ink);
+  --border-w:     2px;
+  --focus-ring:   var(--color-ember-orange);
+
+  /* §5 Typography — families */
+  --font-alfa-slab-one: 'Alfa Slab One', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-manrope:        'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* §6 Font weights */
+  --fw-regular:   400;
+  --fw-medium:    500;
+  --fw-bold:      700;
+  --fw-extrabold: 800;
+
+  /* §7 Type scale (Lpalo reference) */
+  --text-caption:    12px;
+  --leading-caption:  1.5;
+  --text-body:        16px;
+  --leading-body:      1.6;
+  --text-heading-sm:  25px;
+  --leading-heading-sm: 1.24;
+  --text-subheading:  34px;
+  --leading-subheading: 1.16;
+  --text-heading:      46px;
+  --leading-heading:    1.09;
+  --text-heading-lg:   50px;
+  --leading-heading-lg: 1.12;
+  --text-display:      120px;
+  --leading-display:    1;
+
+  /* §8 Spacing scale */
+  --spacing-4:  4px;
+  --spacing-8:  8px;
+  --spacing-10: 10px;
+  --spacing-13: 13px;
+  --spacing-15: 15px;
+  --spacing-16: 16px;
+  --spacing-17: 17px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-25: 25px;
+  --spacing-27: 27px;
+  --spacing-30: 30px;
+  --spacing-38: 38px;
+  --spacing-40: 40px;
+  --spacing-46: 46px;
+  --spacing-80: 80px;
+
+  /* §9 Layout */
+  --page-max-width: 1200px;
+  --section-gap:     64px;
+  --section-gap-mobile: 46px;
+  --card-padding:    32px;
+  --element-gap:     16px;
+
+  /* §10 Radii — pill by default, never 0 or 4 */
+  --radius-nav:     47px;
+  --radius-cards:   40px;
+  --radius-small:   10px;
+  --radius-buttons: 47px;
+
+  /* §11 Motion */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 140ms;
+  --dur-base: 240ms;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-manrope);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    font-weight: var(--fw-regular);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-alfa-slab-one);
+    font-weight: var(--fw-regular);
+    color: var(--text-primary);
+    text-wrap: pretty;
+  }
+
+  img, svg {
+    max-width: 100%;
+    display: block;
+  }
+
+  ::selection {
+    background: var(--color-ember-orange);
+    color: var(--color-snow);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-bloom {
+    width: 100%;
+    max-width: calc(var(--page-max-width) + 80px);
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (min-width: 768px) {
+    .container-bloom {
+      padding-inline: 40px;
+    }
+  }
+
+  /* Section rhythm — 64px desktop / 46px mobile */
+  .section-bloom {
+    padding-block: var(--section-gap-mobile);
+  }
+  @media (min-width: 768px) {
+    .section-bloom {
+      padding-block: var(--section-gap);
+    }
+  }
+
+  .eyebrow-bloom {
+    font-family: var(--font-manrope);
+    font-weight: var(--fw-bold);
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    display: inline-block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

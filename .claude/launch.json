@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "bloom-dev",
+      "runtimeExecutable": "/Users/shinsilpark/.nvm/versions/node/v24.16.0/bin/node",
+      "runtimeArgs": ["node_modules/next/dist/bin/next", "dev"],
+      "port": 3010,
+      "autoPort": true
+    }
+  ]
+}
